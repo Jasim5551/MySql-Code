@@ -1,0 +1,395 @@
+CREATE DATABASE xyz_company;
+
+USE xyz_company;
+
+CREATE TABLE employee (
+  id INT PRIMARY KEY,
+  name VARCHAR(50),
+  salary INT
+  );
+
+INSERT INTO employee
+(ID,name,salary)
+VALUES
+(10 , "jasim" ,50000000),
+(20, "harry" ,3000),
+(30, "arjun" ,43330);
+
+
+SELECT * FROM employee;
+
+//DEFAULT KEY
+
+ CREATE TABLE emp (
+   id INT,
+   salary INT DEFAULT 25000);
+   
+INSERT INTO emp (id) VALUES (101);
+
+SELECT * FROM emp;
+
+CREATE DATABASE clg;
+USE clg;
+
+CREATE TABLE student (
+  rollno INT PRIMARY KEY,
+  name VARCHAR(50),
+  marks INT NOT NULL,
+  grade VARCHAR(1),
+  city VARCHAR(20)
+  );
+  
+INSERT INTO student
+(rollno,name,marks,grade,city)
+VALUES
+(183, "jasim", 100, "A", "lhr"),
+(182, "ali", 88, "A", "isb"),
+(181, "zaibi", 89, "A", "pes"),
+(180, "asim", 88, "A", "guj"),
+(185, "raza", 100, "A", "mul"),
+(184, "must", 88, "A" , "sia");
+
+// SELECT CLAUSES
+
+SELECT marks,rollno FROM student;
+
+SELECT DISTINCT city FROM student;
+
+SELECT * FROM student;
+
+SELECT * 
+FROM student
+WHERE marks > 80;
+
+SELECT *
+FROM student
+WHERE city = "isb";
+
+SELECT *
+FROM student
+WHERE marks+10 > 100;
+
+SELECT *
+FROM student
+WHERE marks > 90;
+
+SELECT *
+FROM student
+WHERE marks > 90 AND city = "isb";
+
+SELECT *
+FROM student
+WHERE marks BETWEEN 80 AND 90;
+
+SELECT *
+FROM student
+WHERE city IN ("isb" , "lhr");
+
+SELECT *
+FROM student
+WHERE city NOT IN ("isb" , "lhr");
+
+SELECT *
+FROM student
+LIMIT 3;
+
+SELECT *
+FROM student
+ORDER BY city ASC;
+
+SELECT *
+FROM student
+ORDER BY marks DESC
+LIMIT 3;
+
+SELECT MAX(marks)
+FROM student;
+
+SELECT MIN(marks)
+FROM student;
+
+SELECT AVG(marks)
+FROM student;
+
+
+SELECT COUNT(name)
+FROM student;
+
+//GROUP BY CLAUSE
+SELECT city , COUNT(rollno)
+FROM student
+GROUP BY city;
+
+SELECT city , name, COUNT(rollno)
+FROM student
+GROUP BY city, name;
+
+SELECT city , AVG(marks)
+FROM student
+GROUP BY city;
+
+//ORDER BY CLAUSE
+SELECT city , AVG(marks)
+FROM student
+GROUP BY city
+ORDER BY AVG(marks);
+
+SELECT city , AVG(marks)
+FROM student
+GROUP BY city
+ORDER BY AVG(marks) DESC;
+
+SELECT grade, COUNT(rollno)
+FROM student
+GROUP BY grade
+ORDER BY grade;
+
+//HAVING
+SELECT city, COUNT(rollno)
+FROM student
+GROUP BY city
+HAVING MAX(marks) > 90;
+
+SELECT city
+FROM student
+WHERE grade = "A"
+GROUP BY city
+HAVING MAX(marks) > 90
+ORDER BY city ASC;
+
+//FOR SAFE MODE ON
+SET SQL_SAFE_UPDATES = 0;
+
+//UPDATE CLAUSE
+UPDATE student
+SET grade = "B"
+WHERE grade = "A";
+
+UPDATE student
+SET marks = marks - 10;
+
+UPDATE student 
+SET grade = "B"
+WHERE marks BETWEEN 70 AND 80;
+
+UPDATE student 
+SET grade = "A"
+WHERE marks BETWEEN 80 AND 90;
+
+UPDATE student 
+SET marks = 12
+WHERE rollno = 185;
+
+UPDATE student 
+SET grade  = "F"
+WHERE marks < 50;
+
+//DELETE CLAUSE
+DELETE FROM student
+WHERE marks < 50;
+
+SELECT * FROM student;
+
+CREATE TABLE dept (
+  id INT PRIMARY KEY,
+  name VARCHAR(50)
+);
+
+INSERT INTO dept
+VALUES
+(101, "english"),
+(102, "it");
+
+DELETE FROM dept;
+
+SELECT * FROM dept;
+
+UPDATE dept 
+SET id = 103
+WHERE id = 102;
+
+//FOREIGN KEY
+//CASCADING
+CREATE TABLE teacher (
+  id INT PRIMARY KEY,
+  name VARCHAR (50),
+  dept_id INT,
+  FOREIGN KEY (dept_id) REFERENCES dept(id)
+  ON UPDATE CASCADE
+  ON DELETE CASCADE
+);
+
+INSERT INTO teacher
+VALUES
+(101, "adam", 101),
+(102, "cue", 102);
+
+SELECT * FROM teacher;
+
+//ALTER CLAUSE
+ALTER TABLE student
+ADD COLUMN age INT;
+
+SELECT * FROM student;
+
+ALTER TABLE student
+DROP COLUMN age;
+
+ALTER TABLE student
+CHANGE age stu_age INT;
+
+ALTER TABLE student
+DROP COLUMN stu_age;
+
+ALTER TABLE students
+RENAME TO student;
+
+ALTER TABLE student
+ADD COLUMN age INT NOT NULL DEFAULT 19;
+
+ALTER TABLE student
+MODIFY COLUMN age VARCHAR(2);
+
+ALTER TABLE student
+CHANGE name full_name VARCHAR(50);
+
+SELECT * FROM student;
+
+DELETE FROM student
+WHERE marks < 79;
+
+ALTER TABLE student
+DROP COLUMN grade;
+
+CREATE TABLE stud(
+  id INT PRIMARY KEY,
+  name VARCHAR(50)
+);
+
+INSERT INTO stud ( id,name)
+VALUES
+(101, "js"),
+(102,"hr"),
+(103, "ms");
+
+CREATE TABLE course (
+  id INT PRIMARY KEY,
+  course VARCHAR(50)
+);
+
+INSERT INTO course (id,course)
+VALUES
+(102, "eng"),
+(105, "math"),
+(103, "sci"),
+(107, "cs");
+
+SELECT * FROM stud;
+SELECT * FROM course;
+
+//INNER JOIN
+SELECT *
+FROM stud
+INNER JOIN course
+ON stud.id = course.id;
+
+SELECT *
+FROM stud as s
+INNER JOIN course as c
+ON s.id = c.id;
+
+//LEFT JOIN
+SELECT *
+FROM stud as s
+LEFT JOIN course as c
+ON s.id = c.id;
+
+//RIGHT JOIN
+SELECT *
+FROM stud as s
+RIGHT JOIN course as c
+ON s.id = c.id;
+
+//FOR FULL JOIN
+SELECT *
+FROM stud as s
+LEFT JOIN course as c
+ON s.id = c.id
+UNION
+SELECT *
+FROM stud as s
+RIGHT JOIN course as c
+ON s.id = c.id;
+
+//LEFT EXCLUSIVE JOIN
+SELECT *
+FROM stud as s
+LEFT JOIN course as c
+ON s.id = c.id
+WHERE c.id is NULL;
+
+//RIGHT EXCLUSIVE JOIN
+SELECT *
+FROM stud as s
+RIGHT JOIN course as c
+ON s.id = c.id
+WHERE s.id is NULL;
+
+//UNION
+SELECT name FROM stud
+UNION 
+SELECT name FROM stud;
+
+SELECT name FROM stud
+UNION ALL
+SELECT name FROM stud;
+
+SELECT * FROM student;
+
+//SUB QUERIES , NESTED QUERIES
+SELECT AVG (marks)
+FROM student;
+
+SELECT full_name 
+FROM student
+WHERE marks > 84;
+
+SELECT full_name,marks 
+FROM student
+WHERE marks >  (SELECT AVG (marks)
+FROM student);
+
+SELECT * FROM student;
+
+SELECT rollno
+FROM student
+WHERE rollno %2 = 0;
+
+SELECT full_name,rollno
+FROM student
+WHERE rollno IN (
+      SELECT rollno
+      FROM student
+      WHERE rollno %2 = 0);
+
+//VIEW
+CREATE VIEW view1 AS
+SELECT rollno,full_name,marks FROM student;
+
+SELECT * FROM view1;
+WHERE marks > 70;
+
+DROP VIEW view1;
+
+
+
+
+
+
+
+
+
+
+
+
+
